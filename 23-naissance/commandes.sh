@@ -15,7 +15,6 @@ git mv configuration.nix hardware-configuration.nix machines/atelier/
 sudo nixos-rebuild test --flake /etc/nixos
 readlink /run/current-system
 nix store diff-closures /nix/var/nix/profiles/system /run/current-system
-# sortie vide
 
 
 ## Les interrupteurs promis

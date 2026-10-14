@@ -50,6 +50,5 @@ git commit -m "site : le carnet adopté (cloné, délesté de son historique)"
 git add paquets/ flake.nix
 nix build .#mon-blog
 nix shell nixpkgs#python3 --command python3 -m http.server --directory ./result 8000
-xdg-open http://localhost:8000
 
 git commit -m "paquets : mon-blog, le site en recette"

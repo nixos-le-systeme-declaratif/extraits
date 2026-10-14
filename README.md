@@ -8,7 +8,7 @@ numéro ou sa lettre : `04-le-laboratoire`, `19-flakes`, `F-executeur`…
 
 Chaque dossier porte un `commandes.sh` : les commandes des blocs du chapitre,
 dans l'ordre, rangées sous les titres de ses sections, avec la machine où les
-taper (`# — invite atelier$`, `# — en root`…). Le livre entier en compte 977.
+taper (`# — invite atelier$`, `# — en root`…). Le livre entier en compte 981.
 Les gestes courts que la prose glisse en passant (un `git commit`, un
 `nixos-rebuild switch`) n'y figurent pas : ils restent dans le livre.
 

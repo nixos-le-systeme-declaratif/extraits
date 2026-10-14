@@ -33,7 +33,7 @@ lsblk
 
 # ⚠ ATTENTION (livre) : dd écrit là où on le pointe
 sudo dd if=nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso \
-    of=/dev/sdi bs=4M status=progress
+    of=/dev/sdi bs=4M status=progress conv=fsync
 
 
 ## Le vol de reconnaissance

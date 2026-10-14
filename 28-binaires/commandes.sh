@@ -46,6 +46,7 @@ patchelf --set-rpath "$(realpath openssl)/lib" ./sentinelle
 nix store prefetch-file https://github.com/nixos-le-systeme-declaratif/\
 sentinelle/releases/download/v2.8.0/sentinelle-linux-x86_64.tar.gz
 
+cd /etc/nixos
 git add paquets/sentinelle.nix
 sudo nixos-rebuild test --flake /etc/nixos
 
@@ -63,9 +64,11 @@ ls -l /lib64/ld-linux-x86-64.so.2
 
 ./sentinelle --version
 
+cd /etc/nixos
 git commit -am "atelier : nix-ld, le rendez-vous tenu par un portier"
 sudo nixos-rebuild switch --flake /etc/nixos
 
+cd ~/essai/sentinelle-2.8.0
 env -i ./sentinelle --version
 
 
@@ -75,6 +78,7 @@ env -i ./sentinelle --version
 git add paquets/fhs.nix
 sudo nixos-rebuild test --flake /etc/nixos
 
+cd ~
 fhs
 # — invite [fhs]$
 ls /usr/bin | head -3
@@ -85,5 +89,6 @@ exit
 # — invite atelier$
 ls /usr/bin
 
+cd /etc/nixos
 git commit -am "paquets : fhs, un Linux classique de poche"
 sudo nixos-rebuild switch --flake /etc/nixos
