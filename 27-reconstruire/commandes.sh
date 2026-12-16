@@ -109,7 +109,13 @@ ssh -t camille@vitrine sudo restic-quotidienne snapshots
 ## La renaissance
 
 # — invite hôte$
-virsh net-edit default
+virsh net-update default add ip-dhcp-host \
+    "<host mac='52:54:00:…' name='vitrine' ip='192.168.122.97'/>" \
+    --live --config
+
+# si la morte tient encore son bail (errata, E15) :
+virsh net-dhcp-leases default
+sudo dhcp_release virbr0 192.168.122.97 52:54:00:…
 
 # — invite atelier$
 nix run github:nix-community/nixos-anywhere -- \

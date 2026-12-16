@@ -1,16 +1,41 @@
-# extraits : les commandes du livre, et les états d'avant git
+# extraits, version 26.11 : les commandes du livre, pour une machine née en 26.11
 
-Ce dépôt accompagne *NixOS : Le système déclaratif*. Il tient un dossier par
-chapitre et par annexe pratique où l'on tape des commandes, nommé d'après son
-numéro ou sa lettre : `04-le-laboratoire`, `19-flakes`, `F-executeur`…
+Ce dépôt accompagne *NixOS : Le système déclaratif*. Le livre a été écrit et
+vérifié sur NixOS 26.05, et la branche `main` en tient les feuilles. Vous êtes
+sur la branche **`nixos-26.11`** : les mêmes feuilles et les mêmes états, pour
+une machine **née en 26.11**, avec ce que la [« Mise à jour 26.11 »](https://github.com/nixos-le-systeme-declaratif/livre/blob/main/mise-a-jour-26.11.md) change.
+`git diff main nixos-26.11` les montre, ligne par ligne :
+
+- les états d'avant git portent `system.stateVersion = "26.11"`, la valeur
+  qu'écrit l'installateur de la 26.11 ;
+- « Home Manager » : le canal `release-26.11` ;
+- « Les flakes : migration » : l'exemple d'`api.github.com` sur le commit de
+  la 26.11 que la version 26.11 épingle, `c8885d2a398f` (prenez celui de
+  *votre* canal) ;
+- « Déployer à distance » : la clé de signature naît en `umask 077`, lisible
+  par vous seul ;
+- « Provisionner de zéro » et « Reconstruire de zéro » : la réservation par
+  `virsh net-update`, qui ne coupe pas les VM allumées (voir les [errata](https://github.com/nixos-le-systeme-declaratif/livre/blob/main/errata.md)), et,
+  si la morte tient encore son bail, le geste qui le rend ;
+- « Images et conteneurs » : le re-tamponnage, si le déploiement de l'agent
+  est refusé ;
+- l'annexe F : l'exécuteur sur `services.forgejo-runner` ;
+- l'annexe G : le nom de l'ISO que construit la version 26.11.
+
+**Votre machine est née en 26.05 ?** Suivez la branche `main`, puis, avant
+toute machine réelle, le guide [« Monter votre dépôt en 26.11 »](https://github.com/nixos-le-systeme-declaratif/livre/blob/main/monter-en-26.11.md).
+
+Le dépôt tient un dossier par chapitre et par annexe pratique où l'on tape des
+commandes, nommé d'après son numéro ou sa lettre : `04-le-laboratoire`,
+`19-flakes`, `F-executeur`…
 
 ## Les feuilles de commandes
 
 Chaque dossier porte un `commandes.sh` : les commandes des blocs du chapitre,
 dans l'ordre, rangées sous les titres de ses sections, avec la machine où les
-taper (`# — invite atelier$`, `# — en root`…). Le livre entier en compte 981.
-Les gestes courts que la prose glisse en passant (un `git commit`, un
-`nixos-rebuild switch`) n'y figurent pas : ils restent dans le livre.
+taper (`# — invite atelier$`, `# — en root`…). Les gestes courts que la prose
+glisse en passant (un `git commit`, un `nixos-rebuild switch`) n'y figurent
+pas : ils restent dans le livre.
 
 Une feuille se **copie ligne à ligne, en suivant le livre**. Ce n'est **pas** un
 script à exécuter : entre deux commandes, le livre vous fait lire une sortie,
@@ -44,9 +69,10 @@ configuration ». Avant, ses états vivent ici, en dossiers :
 
 « Casser et réparer » n'a pas d'état propre : chaque panne y est réparée, et
 la station finit le chapitre comme elle l'a commencé. La suite, de
-« Structurer sa configuration » à la fin du livre, est dans le dépôt
-[compagnon](https://github.com/nixos-le-systeme-declaratif/compagnon), commit
-par commit.
+« Structurer sa configuration » à la fin du livre, est dans la branche
+`nixos-26.11` du dépôt
+[compagnon](https://github.com/nixos-le-systeme-declaratif/compagnon/tree/nixos-26.11),
+commit par commit.
 
 Aucun `hardware-configuration.nix` ici : c'est le constat de *votre* machine,
 et le livre vous le fait générer.

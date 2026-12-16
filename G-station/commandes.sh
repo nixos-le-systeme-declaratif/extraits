@@ -25,27 +25,27 @@ ls -l result/iso
 # — invite hôte$
 virsh net-dhcp-leases default
 
-scp camille@192.168.122.33:/etc/nixos/result/iso/nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso .
+scp camille@192.168.122.33:/etc/nixos/result/iso/nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso .
 
-rm nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso
+rm nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso
 
 lsblk
 
 # ⚠ ATTENTION (livre) : dd écrit là où on le pointe
-sudo dd if=nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso \
+sudo dd if=nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso \
     of=/dev/sdi bs=4M status=progress conv=fsync
 
 
 ## Le vol de reconnaissance
 
 # — invite hôte$
-sha256sum nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso
+sha256sum nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso
 # — invite atelier$
-sha256sum result/iso/nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso
+sha256sum result/iso/nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso
 
 # — invite hôte$
-sudo cmp -n "$(stat -c %s nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso)" \
-    nixos-minimal-26.05.20260722.b3fe958-x86_64-linux.iso /dev/sdi && echo "clé conforme"
+sudo cmp -n "$(stat -c %s nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso)" \
+    nixos-minimal-26.11.20261205.c8885d2-x86_64-linux.iso /dev/sdi && echo "clé conforme"
 
 # — invite [root@secours:~]#
 lsblk

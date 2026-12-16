@@ -10,7 +10,7 @@
 nixos-rebuild switch --flake /etc/nixos#vitrine \
     --target-host camille@vitrine --sudo --ask-sudo-password
 
-nix key generate-secret --key-name atelier-1 > /tmp/atelier-1.secret
+(umask 077; nix key generate-secret --key-name atelier-1 > /tmp/atelier-1.secret)
 nix key convert-secret-to-public < /tmp/atelier-1.secret
 
 nix shell nixpkgs#sops

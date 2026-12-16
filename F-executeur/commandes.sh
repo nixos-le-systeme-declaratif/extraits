@@ -61,7 +61,7 @@ nixos-rebuild switch --flake /etc/nixos#vitrine \
 sops secrets/jury.yaml
 
 git add secrets/jury.yaml
-git commit -m "le jeton d'enrôlement entre au coffre de jury"
+git commit -m "les jetons des exécuteurs entrent au coffre de jury"
 
 
 ## L'enrôlement de jury
@@ -73,9 +73,9 @@ nixos-rebuild switch --flake /etc/nixos#jury \
     --target-host camille@jury --sudo --ask-sudo-password
 
 # — invite camille@jury$
-systemctl list-units 'gitea-runner*'
+systemctl list-units 'forgejo-runner*'
 
-journalctl -u gitea-runner-jury -n 15
+journalctl -u forgejo-runner-jury -n 15
 
 
 ## Le premier verdict

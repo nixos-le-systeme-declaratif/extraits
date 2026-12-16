@@ -118,6 +118,12 @@ git commit -am "vitrine : l'agent de l'éditeur surveille la forge"
 nixos-rebuild switch --flake /etc/nixos#vitrine \
     --target-host camille@vitrine --sudo --ask-sudo-password
 
+# si ce déploiement est refusé, « lacks a signature » (Mise à jour 26.11, ch. 31) :
+sudo nix store sign --recursive --key-file /run/secrets/nix/cle-signature $(nix build \
+    --no-link --print-out-paths /etc/nixos#nixosConfigurations.vitrine.config.system.build.toplevel)
+nixos-rebuild switch --flake /etc/nixos#vitrine \
+    --target-host camille@vitrine --sudo --ask-sudo-password
+
 # — invite vitrine$
 systemctl status podman-sentinelle
 

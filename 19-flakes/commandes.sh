@@ -19,7 +19,7 @@ nix flake lock
 git add flake.nix
 nix flake lock
 
-curl -s https://api.github.com/repos/NixOS/nixpkgs/commits/b3fe9581c906 \
+curl -s https://api.github.com/repos/NixOS/nixpkgs/commits/c8885d2a398f \
     | jq -r .sha
 
 sudo nixos-rebuild test --flake /etc/nixos#atelier
